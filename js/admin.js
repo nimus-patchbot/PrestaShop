@@ -664,6 +664,28 @@ $(function()
     toggleMultishopDefaultValue(v, key.substr(24, len - 25));
   });
 
+  function updateHelperFormURL(e) {
+    if (this.hasAttribute('data-helper-form-update-url') && !isArrowKey(e))
+      updateFriendlyURL();
+  }
+
+  function cancelHelperForm() {
+    if (this.hasAttribute('data-helper-form-cancel'))
+      window.history.back();
+  }
+
+  // Bind on the control itself so stopping propagation has the same effect as before.
+  document.addEventListener('keyup', function(e){
+    if (e.target instanceof Element && e.target.matches('input[data-helper-form-update-url]'))
+      e.target.addEventListener('keyup', updateHelperFormURL);
+  }, true);
+
+  document.addEventListener('click', function(e){
+    var link = e.target instanceof Element && e.target.closest('a[data-helper-form-cancel]');
+    if (link)
+      link.addEventListener('click', cancelHelperForm);
+  }, true);
+
   $(document).on('keyup change', '.copy2friendlyUrl', function(e){
     if (!isArrowKey(e))
       return copy2friendlyURL();
